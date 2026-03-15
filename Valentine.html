@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Valentine ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background: radial-gradient(circle at top, #1a001a, #000);
+  color:#fff;
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-30px;
+  color:#ff4d6d;
+  animation:floatUp linear infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  10%{opacity:0.8;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* ============ PAGE SYSTEM ============ */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+}
+
+/* Active page */
+.page.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ============ FIRST PAGE ============ */
+
+.overlay{
+  text-align:center;
+}
+
+.overlay h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,6vw,3rem);
+  color:#ffb3c6;
+  margin-bottom:30px;
+}
+
+.buttons{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:14px 32px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:transparent;color:#ffb3c6;border:1px solid #ffb3c6;}
+button:hover{transform:scale(1.08);}
+
+.section{
+  width:100%;
+  max-width:1100px;
+  text-align:center;
+}
+
+.section h2{
+  font-family:'Playfair Display',serif;
+  color:#ff8fab;
+  margin:40px 0 30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;
+  padding:40px;
+  margin:auto;
+  max-width:700px;
+}
+
+.valentine-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+  margin-top:60px;
+}
+
+.valentine-box{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;
+  padding:40px 20px;
+  transition:0.3s;
+  cursor:pointer;
+}
+.valentine-box:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 35px rgba(255,0,120,0.25);
+}
+
+@media(max-width:700px){
+  .valentine-grid{grid-template-columns:1fr;}
+}
+
+/* ============ ROSE PAGE ============ */
+
+.backBtn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:#ff4d6d;
+  padding:8px 18px;
+  border-radius:25px;
+  font-size:14px;
+}
+
+#videoContainer{
+  display:none;
+  width:85vw;
+  max-width:750px;
+  aspect-ratio:16/9;
+  border-radius:18px;
+  padding:6px;
+  background:linear-gradient(45deg,#ff2e63,#ff0080);
+  box-shadow:0 0 25px #ff2e63;
+}
+
+video{
+  width:100%;
+  height:100%;
+  border-radius:14px;
+  object-fit:contain;
+}
+
+#roseMessage{
+  margin-top:25px;
+  font-size:clamp(20px,4vw,30px);
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+.showText{
+  opacity:1 !important;
+  transform:translateY(0) !important;
+}
+
+footer{
+  margin-top:40px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="❤️";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.animationDuration=(6+Math.random()*6)+"s";
+ heart.style.fontSize=(14+Math.random()*22)+"px";
+ document.body.appendChild(heart);
+}
+</script>
+
+<!-- ================= FIRST PAGE ================= -->
+<div id="mainPage" class="page active">
+
+<div class="overlay">
+  <h1 id="questionText">Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn" onclick="sayNo()">No 💔</button>
+  </div>
+</div>
+
+<div id="afterYes" style="display:none;" class="section">
+
+  <h2>Happy Valentine’s Day, My Love ❤️</h2>
+
+  <div class="card">
+    <p>You didn’t just say yes to a question, you said yes to every smile, every memory, every future moment I dream of with you.</p>
+  </div>
+
+  <div class="valentine-grid">
+    <div class="valentine-box" onclick="openRose()">
+      <h3>Rose Day 🌹</h3>
+      <p>Click Here</p>
+    </div>
+
+    <div class="valentine-box"><h3>Propose Day 💍</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Chocolate Day 🍫</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Teddy Day 🧸</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Promise Day 🤞</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Hug Day 🤗</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Kiss Day 💋</h3><p>Click Here</p></div>
+    <div class="valentine-box"><h3>Valentine’s Day ❤️</h3><p>Click Here</p></div>
+  </div>
+
+  <footer>Made with ❤️ just for you</footer>
+</div>
+
+</div>
+
+<!-- ================= ROSE PAGE ================= -->
+<div id="rosePage" class="page">
+
+<button class="backBtn" onclick="goBack()">← Back</button>
+
+<button id="roseStart" onclick="startRose()">Make The Rose 🌹</button>
+
+<div id="videoContainer">
+  <video id="roseVideo" src="rose.mp4" muted playsinline></video>
+</div>
+
+<div id="roseMessage">Happy Rose Day, My Love ❤️</div>
+
+</div>
+
+<script>
+let noCount=0;
+const noTexts=[
+"Please consider again 🥺",
+"Please… I request you 💔",
+"Please please please 😭",
+"I’ll buy you KFC 🍗",
+"Now I’m crying 😢",
+"Do you really want me to cry? 😭",
+"Please babe I request 💖",
+"Last chance… maybe? 🥲"
+];
+
+function sayNo(){
+ noCount++;
+ const q=document.getElementById("questionText");
+ const noBtn=document.getElementById("noBtn");
+ if(noCount<=8){q.innerText=noTexts[noCount-1];}
+ else{
+  q.innerText="Like you have an option 😌";
+  noBtn.innerText="Yes 💕";
+  noBtn.classList.remove("no");
+  noBtn.classList.add("yes");
+  noBtn.onclick=sayYes;
+ }
+}
+
+function sayYes(){
+ document.querySelector(".overlay").style.display="none";
+ document.getElementById("afterYes").style.display="block";
+}
+
+function openRose(){
+ document.getElementById("mainPage").classList.remove("active");
+ document.getElementById("rosePage").classList.add("active");
+}
+
+function goBack(){
+ document.getElementById("rosePage").classList.remove("active");
+ document.getElementById("mainPage").classList.add("active");
+}
+
+function startRose(){
+ document.getElementById("roseStart").style.display="none";
+ document.getElementById("videoContainer").style.display="block";
+ let video=document.getElementById("roseVideo");
+ video.play();
+ video.onended=function(){
+   document.getElementById("roseMessage").classList.add("showText");
+ };
+}
+</script>
+
+</body>
+</html>
